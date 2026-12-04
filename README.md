@@ -21,21 +21,11 @@ O Portal Coopersign leva o pedido do começo ao fim:
 
 ## Arquitetura
 
-```mermaid
-flowchart LR
-    usuario([Navegador]) -->|HTTPS| caddy[Caddy<br/>HTTPS e proxy]
-    subgraph VM[VM no Azure - Docker Compose]
-        caddy --> front[Frontend<br/>React + Vite + Mantine]
-        caddy --> graf[Grafana]
-        front -->|/api e /socket.io| api[API<br/>Node.js + Express 5<br/>REST e Socket.io]
-        api -->|Prisma| db[(PostgreSQL 16)]
-        prom[Prometheus] -->|/metrics| api
-        graf --> prom
-        bkp[Backup diário] --> db
-    end
-```
+Diagrama de containers do modelo C4 (nível 2), feito no Structurizr no padrão do RFC. Clique na imagem para abrir em tamanho real.
 
-A API é organizada em camadas: `routes` → `controllers` → `services` (regras de negócio) → `repositories` (Prisma). Os dados de cada organização ficam isolados por `organizacao_id`, aplicado automaticamente em toda consulta. Diagramas C4 completos e o modelo de dados estão em [Arquitetura](https://github.com/sidneyoliveiraj/Portal-Coopersign/wiki/Arquitetura).
+[![C4 nível 2: diagrama de containers](https://raw.githubusercontent.com/wiki/sidneyoliveiraj/Portal-Coopersign/images/c4-nivel2-containers.png)](https://raw.githubusercontent.com/wiki/sidneyoliveiraj/Portal-Coopersign/images/c4-nivel2-containers.png)
+
+A API é organizada em camadas: `routes` → `controllers` → `services` (regras de negócio) → `repositories` (Prisma). Os dados de cada organização ficam isolados por `organizacao_id`, aplicado automaticamente em toda consulta. Os outros níveis do C4 (contexto, componentes e implantação no Azure) e o modelo de dados estão em [Arquitetura](https://github.com/sidneyoliveiraj/Portal-Coopersign/wiki/Arquitetura).
 
 | Camada | Tecnologias |
 |---|---|
@@ -61,7 +51,8 @@ npx prisma migrate deploy
 npx tsx prisma/seed.ts                # usuários de teste, senha senha123
 npm run dev                           # API em http://localhost:3000
 
-cd ../frontend                        # em outro terminal
+# em outro terminal, aberto na pasta do projeto
+cd frontend
 npm install
 npm run dev                           # http://localhost:5173
 ```
@@ -70,9 +61,14 @@ Usuário de teste: `admin@coopersign.dev` / `senha123`. Detalhes, outros perfis 
 
 ## Testes
 
+A partir da pasta do projeto:
+
 ```bash
-cd backend && npm run test:coverage    # 287 testes, 94,6% das linhas
-cd frontend && npm run test:coverage   # 68 testes, acima de 45% das linhas
+cd backend
+npm run test:coverage                 # 288 testes, 94,6% das linhas
+
+cd ../frontend
+npm run test:coverage                 # 68 testes, acima de 45% das linhas
 ```
 
 O CI roda lint, build, testes com cobertura e SonarCloud em todo pull request. Mais em [Testes e qualidade](https://github.com/sidneyoliveiraj/Portal-Coopersign/wiki/Testes-e-Qualidade).
