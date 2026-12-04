@@ -1,31 +1,34 @@
 # Portal Coopersign
 
-Sistema web de gestão e orquestração da produção da **Coopersign**, cooperativa de comunicação visual (impressão digital de grandes formatos e recorte eletrônico).
+[![CI](https://github.com/sidneyoliveiraj/Portal-Coopersign/actions/workflows/ci.yml/badge.svg)](https://github.com/sidneyoliveiraj/Portal-Coopersign/actions/workflows/ci.yml)
+[![Quality Gate](https://sonarcloud.io/api/project_badges/measure?project=sidneyoliveiraj_Portal-Coopersign&metric=alert_status)](https://sonarcloud.io/dashboard?id=sidneyoliveiraj_Portal-Coopersign)
 
-**Aplicação no ar:** https://coopersign.chilecentral.cloudapp.azure.com
-**Documentação completa:** [Wiki do projeto](https://github.com/sidneyoliveiraj/Portal-Coopersign/wiki)
+Sistema web de gestão da produção da **Coopersign**, cooperativa de comunicação visual (impressão digital de grandes formatos e recorte eletrônico).
+
+- **Produção:** https://coopersign.chilecentral.cloudapp.azure.com
+- **Documentação:** [Wiki](https://github.com/sidneyoliveiraj/Portal-Coopersign/wiki)
 
 ## Motivação
 
-Na Coopersign, pedidos, fila das máquinas e cobrança eram controlados em planilhas, papel e de cabeça. Isso gerava erro no cálculo de metragem e valor, fila organizada de cabeça, retrabalho sem registro, fechamento de conta do cliente que levava horas e cliente ligando para saber se o pedido estava pronto.
+Os pedidos da Coopersign são controlados em papel, WhatsApp e planilhas, e as informações divergem entre essas fontes. O resultado são erros no cálculo de metragem e valor, fila de produção sem registro, retrabalho sem custo apurado e clientes sem acompanhamento do pedido. O sistema centraliza o pedido, do lançamento à conclusão.
 
-O Portal Coopersign leva o pedido do começo ao fim:
+## Funcionalidades
 
-1. **Entrada do pedido** com cálculo automático de metragem e valor (com a cobrança mínima de 1 m² por peça) e leitura das medidas direto do arquivo de arte.
-2. **Validação técnica** pelo finalizador, que aprova e escolhe a máquina ou rejeita com o motivo.
-3. **Fila de produção por máquina**, ordenada por prazo e atualizada em tempo real em todas as telas.
-4. **Retrabalho** registrado com motivo e custo.
-5. **Fechamento de conta** dos clientes que pagam no fim do período, com comprovante para imprimir.
+1. **Registro do pedido** com cálculo de metragem e valor (cobrança mínima de 1 m² por peça) e leitura das medidas do arquivo de arte.
+2. **Validação técnica** pelo finalizador: aprovação com escolha da máquina ou rejeição com motivo.
+3. **Fila de produção por máquina**, ordenada por prazo e atualizada em tempo real.
+4. **Retrabalho** com motivo e custo.
+5. **Fechamento de conta** dos clientes que pagam no fim do período, com comprovante para impressão.
 6. **Relatórios e indicadores**: receita, pedidos por máquina e material, gasto com retrabalho e tempo médio de produção.
-7. **Portal do cliente** para acompanhar os próprios pedidos.
+7. **Portal do cliente** para acompanhamento dos próprios pedidos.
 
 ## Arquitetura
 
-Diagrama de containers do modelo C4 (nível 2), feito no Structurizr no padrão do RFC. Clique na imagem para abrir em tamanho real.
+[![Diagrama de containers (C4, nível 2)](https://raw.githubusercontent.com/wiki/sidneyoliveiraj/Portal-Coopersign/images/c4-nivel2-containers.png)](https://raw.githubusercontent.com/wiki/sidneyoliveiraj/Portal-Coopersign/images/c4-nivel2-containers.png)
 
-[![C4 nível 2: diagrama de containers](https://raw.githubusercontent.com/wiki/sidneyoliveiraj/Portal-Coopersign/images/c4-nivel2-containers.png)](https://raw.githubusercontent.com/wiki/sidneyoliveiraj/Portal-Coopersign/images/c4-nivel2-containers.png)
+*Diagrama de containers (C4, nível 2).*
 
-A API é organizada em camadas: `routes` → `controllers` → `services` (regras de negócio) → `repositories` (Prisma). Os dados de cada organização ficam isolados por `organizacao_id`, aplicado automaticamente em toda consulta. Os outros níveis do C4 (contexto, componentes e implantação no Azure) e o modelo de dados estão em [Arquitetura](https://github.com/sidneyoliveiraj/Portal-Coopersign/wiki/Arquitetura).
+Cliente-servidor: SPA em React e API REST em Node.js/Express, com PostgreSQL. A API é organizada em camadas (`routes` → `controllers` → `services` → `repositories`) e isola os dados de cada organização por `organizacao_id`, aplicado em todas as consultas. Contexto, componentes, implantação, modelo de dados e atributos de qualidade estão em [Arquitetura](https://github.com/sidneyoliveiraj/Portal-Coopersign/wiki/Arquitetura).
 
 | Camada | Tecnologias |
 |---|---|
@@ -51,17 +54,17 @@ npx prisma migrate deploy
 npx tsx prisma/seed.ts                # usuários de teste, senha senha123
 npm run dev                           # API em http://localhost:3000
 
-# em outro terminal, aberto na pasta do projeto
+# em outro terminal, na raiz do repositório
 cd frontend
 npm install
 npm run dev                           # http://localhost:5173
 ```
 
-Usuário de teste: `admin@coopersign.dev` / `senha123`. Detalhes, outros perfis e como mudar o banco em [Execução local](https://github.com/sidneyoliveiraj/Portal-Coopersign/wiki/Execucao-Local).
+Usuário de teste: `admin@coopersign.dev` / `senha123`. Outros perfis e alteração do banco: [Execução local](https://github.com/sidneyoliveiraj/Portal-Coopersign/wiki/Execucao-Local).
 
 ## Testes
 
-A partir da pasta do projeto:
+Na raiz do repositório:
 
 ```bash
 cd backend
@@ -71,15 +74,15 @@ cd ../frontend
 npm run test:coverage                 # 68 testes, acima de 45% das linhas
 ```
 
-O CI roda lint, build, testes com cobertura e SonarCloud em todo pull request. Mais em [Testes e qualidade](https://github.com/sidneyoliveiraj/Portal-Coopersign/wiki/Testes-e-Qualidade).
+O CI executa lint, build, testes com cobertura e análise do SonarCloud em cada pull request e em cada push na `main`. Detalhes: [Testes e qualidade](https://github.com/sidneyoliveiraj/Portal-Coopersign/wiki/Testes-e-Qualidade).
 
 ## Deploy
 
-Todo push na `main` que passa no CI é publicado sozinho pelo workflow **Deploy**: as imagens Docker recebem a tag do commit, vão para o GitHub Container Registry e a VM é atualizada. Para voltar uma versão, basta rodar o workflow informando o commit. Passo a passo, secrets e monitoramento em [Deploy e operação](https://github.com/sidneyoliveiraj/Portal-Coopersign/wiki/Deploy-e-Operacao).
+Cada push na `main` aprovado no CI é publicado pelo workflow **Deploy**: as imagens Docker recebem a tag do commit, são publicadas no GitHub Container Registry e a VM é atualizada. Rollback: executar o mesmo workflow informando o commit. Secrets, monitoramento e backup: [Deploy e operação](https://github.com/sidneyoliveiraj/Portal-Coopersign/wiki/Deploy-e-Operacao).
 
 ## Decisões técnicas
 
-As escolhas e mudanças importantes estão registradas como ADRs em [Decisões técnicas](https://github.com/sidneyoliveiraj/Portal-Coopersign/wiki/Decisoes-Tecnicas). Entre elas: por que Node.js com Express, por que Prisma, como funciona o multi-tenant, a regra de cobrança mínima de 1 m², a leitura das medidas do arquivo no navegador, o retrabalho único e a hospedagem no Azure.
+Registradas como ADRs em [Decisões técnicas](https://github.com/sidneyoliveiraj/Portal-Coopersign/wiki/Decisoes-Tecnicas): stack do backend, Prisma, multi-tenant, cobrança mínima de 1 m², leitura das medidas no navegador, retrabalho, tempo real, concorrência, hospedagem, deploy, linter e limite de tentativas de login.
 
 ## Estrutura do repositório
 
@@ -100,7 +103,7 @@ Código sob a licença [MIT](LICENSE).
 
 ## Licenças de terceiros
 
-O projeto usa apenas bibliotecas de código aberto com licenças permissivas: MIT (React, Mantine, Express, Socket.io, bcrypt, helmet, jsonwebtoken, Recharts, pdf-lib), Apache 2.0 (Prisma, prom-client), BSD-2-Clause (dotenv) e MIT-0 (Nodemailer). Na infraestrutura: PostgreSQL (PostgreSQL License), Caddy e Prometheus (Apache 2.0) e Grafana (AGPL 3.0, usado sem modificação).
+Bibliotecas: MIT (React, Mantine, Express, Socket.io, bcrypt, helmet, jsonwebtoken, Recharts, pdf-lib), Apache 2.0 (Prisma, prom-client), BSD-2-Clause (dotenv) e MIT-0 (Nodemailer). Infraestrutura: PostgreSQL (PostgreSQL License), Caddy e Prometheus (Apache 2.0) e Grafana (AGPL 3.0, sem modificação).
 
 ## Autor
 
