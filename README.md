@@ -21,11 +21,11 @@ O Portal Coopersign leva o pedido do começo ao fim:
 
 ## Arquitetura
 
-Diagrama de containers do modelo C4 (nível 2), feito no Structurizr no padrão do RFC. Clique na imagem para abrir em tamanho real.
+[![Diagrama de containers (C4, nível 2)](https://raw.githubusercontent.com/wiki/sidneyoliveiraj/Portal-Coopersign/images/c4-nivel2-containers.png)](https://raw.githubusercontent.com/wiki/sidneyoliveiraj/Portal-Coopersign/images/c4-nivel2-containers.png)
 
-[![C4 nível 2: diagrama de containers](https://raw.githubusercontent.com/wiki/sidneyoliveiraj/Portal-Coopersign/images/c4-nivel2-containers.png)](https://raw.githubusercontent.com/wiki/sidneyoliveiraj/Portal-Coopersign/images/c4-nivel2-containers.png)
+*Diagrama de containers (C4, nível 2).*
 
-A API é organizada em camadas: `routes` → `controllers` → `services` (regras de negócio) → `repositories` (Prisma). Os dados de cada organização ficam isolados por `organizacao_id`, aplicado automaticamente em toda consulta. Os outros níveis do C4 (contexto, componentes e implantação no Azure) e o modelo de dados estão em [Arquitetura](https://github.com/sidneyoliveiraj/Portal-Coopersign/wiki/Arquitetura).
+A API é organizada em camadas: `routes` → `controllers` → `services` (regras de negócio) → `repositories` (Prisma). Os dados de cada organização ficam isolados por `organizacao_id`, aplicado automaticamente em toda consulta. Os diagramas de contexto, componentes e implantação e o modelo de dados estão em [Arquitetura](https://github.com/sidneyoliveiraj/Portal-Coopersign/wiki/Arquitetura).
 
 | Camada | Tecnologias |
 |---|---|
@@ -51,7 +51,7 @@ npx prisma migrate deploy
 npx tsx prisma/seed.ts                # usuários de teste, senha senha123
 npm run dev                           # API em http://localhost:3000
 
-# em outro terminal, aberto na pasta do projeto
+# em outro terminal, na raiz do repositório
 cd frontend
 npm install
 npm run dev                           # http://localhost:5173
@@ -61,7 +61,7 @@ Usuário de teste: `admin@coopersign.dev` / `senha123`. Detalhes, outros perfis 
 
 ## Testes
 
-A partir da pasta do projeto:
+Na raiz do repositório:
 
 ```bash
 cd backend
